@@ -19,7 +19,7 @@ public class CJugador {
             jugadores.add(jugador);
         }
         return jugador;
-    }
+    }//nada
 
 
 
