@@ -1,11 +1,12 @@
-import CITIM21_09.controller.CMenu;
-import CITIM21_09.controller.SesionControlador;
+import CITIM21_09.controller.MenuEventos;
+import controller.CMenu;
+import controller.SesionControlador;
 import CITIM21_09.model.Jugador;
-import CITIM21_09.model.JugadorHumano;
+import model.JugadorHumano;
 import CITIM21_09.view.JugadorVista;
-import CITIM21_09.view.vistaComandos.ComandosPublicos.ExitVista;
-import CITIM21_09.view.vistaComandos.ComandosPublicos.LoginVista;
-import CITIM21_09.view.vistaComandos.ComandosPublicos.RegisterVista;
+import view.vistaComandos.ComandosPublicos.ExitVista;
+import view.vistaComandos.ComandosPublicos.LoginVista;
+import view.vistaComandos.ComandosPublicos.RegisterVista;
 import es.upm.etsisi.fis.controller.ControladorPartida;
 import es.upm.etsisi.fis.model.IJugador;
 import es.upm.etsisi.fis.model.Maquina;
@@ -49,7 +50,7 @@ public class App
 
 
         CMenu cMenu=new CMenu();
-        cMenu.addOptions(new ExitVista(cMenu));
+        cMenu.addOptions(new ExitVista((MenuEventos) cMenu));
         cMenu.addOptions(new LoginVista());
         cMenu.addOptions(new RegisterVista());
         cMenu.run();

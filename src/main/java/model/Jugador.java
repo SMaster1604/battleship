@@ -1,4 +1,4 @@
-package CITIM21_09.model;
+package model;
 
 import es.upm.etsisi.fis.model.IJugador;
 import es.upm.etsisi.fis.model.IMovimiento;

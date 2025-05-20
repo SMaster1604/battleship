@@ -1,12 +1,8 @@
 package controller;
 
 
-import CITIM21_09.model.Jugador;
-import CITIM21_09.model.JugadorHumano;
+import model.JugadorHumano;
 import CITIM21_09.view.JugadorVista;
-
-import es.upm.etsisi.fis.model.IJugador;
-import servidor.Autenticacion;
 
 
 import java.io.BufferedReader;
@@ -47,7 +43,7 @@ public class SesionControlador {
 
     }
 
-    public IJugador login (String nombre, String contra){
+    public JugadorHumano login (String nombre, String contra){
         String email=existeNombre(nombre);
         if (email!=null){
             return new JugadorHumano(nombre,email);

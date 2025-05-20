@@ -1,14 +1,16 @@
 package controller;
 
-import CITIM21_09.view.vistaComandos.Command;
-import CITIM21_09.view.MenuVista;
+import view.vistaComandos.Command;
+import view.MenuVista;
+import view.vistaComandos.ComandosPublicos.ExitVista;
+import view.vistaComandos.ComandosPublicos.LoginVista;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import java.util.Scanner;
 
-public class CMenu implements MenuEventos {
+public class CMenu implements controller.MenuEventos {
 
     private List<Command> options;
     private MenuVista vista;
@@ -42,8 +44,8 @@ public class CMenu implements MenuEventos {
         System.out.println("Saliendo...");
     }
 
-    public void addOptions(Command command) {  //Rellenar comando
-        this.options.add(command);
+    public void addOptions(ExitVista command) {  //Rellenar comando
+        this.options.add((Command) command);
     }
 
 
@@ -53,6 +55,9 @@ public class CMenu implements MenuEventos {
     }
 
 
+    public void addOptions(LoginVista loginVista) {
+
+    }
 }
 
 

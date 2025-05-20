@@ -1,4 +1,4 @@
-package CITIM21_09.model;
+package model;
 
 public class IMovimientos {
 }
