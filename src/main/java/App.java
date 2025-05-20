@@ -49,7 +49,7 @@ public class App
 
 
         CMenu cMenu=new CMenu();
-        cMenu.addOptions(new ExitVista());
+        cMenu.addOptions(new ExitVista(cMenu));
         cMenu.addOptions(new LoginVista());
         cMenu.addOptions(new RegisterVista());
         cMenu.run();

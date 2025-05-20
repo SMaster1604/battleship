@@ -19,10 +19,6 @@ public class JugadorVista {
     }
 
 
-    public void mostrarMensaje(String mensaje) {
-        JOptionPane.showMessageDialog(null, mensaje);
-    }
-
 
 
 
