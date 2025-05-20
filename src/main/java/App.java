@@ -1,9 +1,13 @@
 package CITIM21_09;
 
+import CITIM21_09.controller.CMenu;
 import CITIM21_09.controller.SesionControlador;
 import CITIM21_09.model.Jugador;
 import CITIM21_09.model.JugadorHumano;
 import CITIM21_09.view.JugadorVista;
+import CITIM21_09.view.vistaComandos.ComandosPublicos.ExitVista;
+import CITIM21_09.view.vistaComandos.ComandosPublicos.LoginVista;
+import CITIM21_09.view.vistaComandos.ComandosPublicos.RegisterVista;
 import es.upm.etsisi.fis.controller.ControladorPartida;
 import es.upm.etsisi.fis.model.IJugador;
 import es.upm.etsisi.fis.model.Maquina;
@@ -26,10 +30,10 @@ public class App
 
         //prueba de inicio
 
-        JugadorVista jugadorVista=new JugadorVista();
-        Autenticacion autenticacion=new Autenticacion();
+        //JugadorVista jugadorVista=new JugadorVista();
+        //Autenticacion autenticacion=new Autenticacion();
 
-        SesionControlador sesionControlador=new SesionControlador(jugadorVista);
+        //SesionControlador sesionControlador=new SesionControlador(jugadorVista);
         //sesionControlador.login();
         //sesionControlador.registrar("Admin","Admin@alumnos.upm.es");
 
@@ -46,6 +50,11 @@ public class App
         */
 
 
+        CMenu cMenu=new CMenu();
+        cMenu.addOptions(new ExitVista());
+        cMenu.addOptions(new LoginVista());
+        cMenu.addOptions(new RegisterVista());
+        cMenu.run();
 
 
     }
