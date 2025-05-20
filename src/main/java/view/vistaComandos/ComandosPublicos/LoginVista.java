@@ -1,6 +1,6 @@
 package view.vistaComandos.ComandosPublicos;
 
-import CITIM21_09.view.vistaComandos.Command;
+import view.vistaComandos.Command;
 
 public class LoginVista implements Command {
 

@@ -1,6 +1,6 @@
 package view;
 
-import CITIM21_09.view.vistaComandos.Command;
+import view.vistaComandos.Command;
 
 import javax.swing.*;
 import java.util.List;

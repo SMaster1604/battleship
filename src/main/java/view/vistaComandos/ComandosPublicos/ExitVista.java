@@ -1,7 +1,7 @@
 package view.vistaComandos.ComandosPublicos;
 
-import CITIM21_09.controller.MenuEventos;
-import CITIM21_09.view.vistaComandos.Command;
+import controller.MenuEventos;
+import view.vistaComandos.Command;
 
 public class ExitVista implements Command {
 

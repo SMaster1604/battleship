@@ -1,7 +1,7 @@
-import CITIM21_09.controller.MenuEventos;
+import controller.MenuEventos;
 import controller.CMenu;
 import controller.SesionControlador;
-import CITIM21_09.model.Jugador;
+import model.Jugador;
 import model.JugadorHumano;
 import CITIM21_09.view.JugadorVista;
 import view.vistaComandos.ComandosPublicos.ExitVista;
