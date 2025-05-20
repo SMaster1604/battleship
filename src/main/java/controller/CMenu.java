@@ -1,4 +1,4 @@
-package CITIM21_09.controller;
+package controller;
 
 import CITIM21_09.view.vistaComandos.Command;
 import CITIM21_09.view.MenuVista;

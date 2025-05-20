@@ -1,4 +1,4 @@
-package CITIM21_09.view.vistaComandos;
+package view.vistaComandos;
 
 public interface Command {
 

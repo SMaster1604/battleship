@@ -1,4 +1,4 @@
-package CITIM21_09.view.vistaComandos.ComandosPublicos;
+package view.vistaComandos.ComandosPublicos;
 
 import CITIM21_09.view.vistaComandos.Command;
 

@@ -1,5 +1,3 @@
-package CITIM21_09;
-
 import CITIM21_09.controller.CMenu;
 import CITIM21_09.controller.SesionControlador;
 import CITIM21_09.model.Jugador;

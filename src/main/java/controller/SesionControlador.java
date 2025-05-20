@@ -1,4 +1,4 @@
-package CITIM21_09.controller;
+package controller;
 
 
 import CITIM21_09.model.Jugador;
