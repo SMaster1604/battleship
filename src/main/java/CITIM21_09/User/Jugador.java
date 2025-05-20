@@ -108,7 +108,6 @@ public abstract class Jugador implements IJugador {
         return new Movimientos(partidaId, fila, col, time);
     }
 
-    //NI IDEA A PARTIR DE AQUI ME LO PUSO EL GPT esto XDDDDDD
     @Override
     public boolean equals(Object o){
         if(this == o) return true;
