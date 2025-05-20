@@ -4,33 +4,39 @@ import es.upm.etsisi.fis.model.IPuntuacion;
 
 public class Puntuacion implements IPuntuacion {
 
-    private long idPartida;
+    private long partidaId;
     private long puntos;
 
 
-    public Puntuacion(long idPartida){
-        puntos=0;
-        this.idPartida=idPartida;
+    public Puntuacion(long partidaId, long puntos){
+        this.partidaId =partidaId;
+        this.puntos = puntos;
     }
 
     @Override
     public long getPuntos() {
-        return this.puntos;
+        return puntos;
     }
 
     @Override
     public IPuntuacion clonePuntuacion() {
-        return null;
+        return new Puntuacion(this.partidaId, this.puntos);
+    }
+    @Override
+    public void setPartidaId(long partidaId) {
+        if(partidaId != null)
+            this.partidaId = partidaId;
+    }
+
+    public long getPartidaId() {
+        return partidaId;
     }
 
     @Override
-    public void setPuntuacion(long l) {
-        this.puntos=l;
+    public String toString() {
+        return "Puntuacion{" +
+                "partidaId=" + partidaId +
+                ", puntos=" + puntos +
+                '}';
     }
-
-    @Override
-    public void setPartidaId(Long aLong) {
-        idPartida= aLong;
-    }
-
 }

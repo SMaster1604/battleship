@@ -25,15 +25,16 @@ public class App
     {
 
         //prueba de inicio
-        /*
+
         JugadorVista jugadorVista=new JugadorVista();
         Autenticacion autenticacion=new Autenticacion();
 
-        SesionControlador sesionControlador=new SesionControlador(jugadorVista,autenticacion);
-        sesionControlador.login();
-        */
+        SesionControlador sesionControlador=new SesionControlador(jugadorVista);
+        //sesionControlador.login();
+        //sesionControlador.registrar("Admin","Admin@alumnos.upm.es");
 
         //prueba de partida
+        /*
         Algoritmo algoritmo=new NormalAlgoritmo();
         Scanner scanner=new Scanner(System.in);
         ControladorPartida controladorPartida=ControladorPartida.getInstance(scanner);
@@ -42,6 +43,7 @@ public class App
         JugadorHumano jugador=new JugadorHumano("Juan","juan@alumnos.upm.es");
 
         controladorPartida.crearPartida(jugador,jugador.getNewPuntuacion(12),jugador.getNewMovimientos(12));
+        */
 
 
 

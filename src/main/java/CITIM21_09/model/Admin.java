@@ -8,56 +8,19 @@ import es.upm.etsisi.fis.model.TBarcoAccionComplementaria;
 import java.util.List;
 import java.util.Map;
 
-public class Admin implements IJugador {    //no puede darse baja
+public class Admin extends Jugador {    //no puede darse baja
 
     private String nombre;
     private Map<Jugador,Puntuacion> puntuacionMap;
-    private List<IMovimiento> movimientos;
-    private List<IPuntuacion> puntuaciones;
 
-    public Admin(){
-
+    public Admin(String nombre,String email){
+        super(nombre,email);
     }
 
-    public Map<Jugador,Puntuacion> getPuntuacionMap(){
-        return this.puntuacionMap;
-    }
-
-
-    @Override
-    public boolean aceptarAccionComplementaria(TBarcoAccionComplementaria tBarcoAccionComplementaria, int i) {
-        return (i>0);   //si hay i=cantidad se puede aceptar
-    }
-
-    @Override
-    public int[] realizaTurno(char[][] chars) {  //vistas PENDIENTE
-
-        return new int[0];
-    }
-
-    @Override
-    public void addMovimiento(IMovimiento iMovimiento) {
-        this.movimientos.add(iMovimiento.cloneMovimiento());
-    }
-
-    @Override
-    public String getNombre() {
-        return this.nombre;
-    }
-
-    @Override
-    public void addPuntuacion(IPuntuacion iPuntuacion) {
-        this.puntuaciones.add(iPuntuacion.clonePuntuacion());
-    }
-
-    @Override
-    public List<IMovimiento> getMovimientos() {
-        return this.movimientos;
-    }
-
-    @Override
-    public List<IPuntuacion> getPuntuaciones() {
-        return this.puntuaciones;
+    public void getAllPuntuaciones() {
+        for (Map.Entry<Jugador, Puntuacion> entry : puntuacionMap.entrySet()) {
+            System.out.println("Jugador: " + entry.getKey().getNombre() + " - Puntuación: " + entry.getValue());
+        }
     }
 
 

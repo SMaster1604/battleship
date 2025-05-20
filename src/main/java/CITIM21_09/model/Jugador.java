@@ -4,7 +4,6 @@ import es.upm.etsisi.fis.model.IJugador;
 import es.upm.etsisi.fis.model.IMovimiento;
 import es.upm.etsisi.fis.model.IPuntuacion;
 import es.upm.etsisi.fis.model.TBarcoAccionComplementaria;
-import es.upm.etsisi.fis.model.algoritmo.Algoritmo;
 
 
 import java.util.ArrayList;
@@ -14,20 +13,22 @@ import java.util.Scanner;
 public abstract class Jugador implements IJugador {    //puede darse baja
 
     private String nombre;
-
+    private String email;
     private List<IMovimiento> movimientos;
     private List<IPuntuacion> puntuaciones;
 
 
-    public Jugador(String nombre){
+    public Jugador(String nombre,String email){
         this.nombre=nombre;
+        this.email=email;
         movimientos=new ArrayList<>();
         puntuaciones=new ArrayList<>();
 
-
     }
 
-
+    public void setPuntuaciones(List<IPuntuacion> puntuaciones1){  //puntuacion.txt cargar
+        this.puntuaciones=puntuaciones1;
+    }
 
     @Override
     public boolean aceptarAccionComplementaria(TBarcoAccionComplementaria tBarcoAccionComplementaria, int i) {

@@ -12,12 +12,10 @@ public class JugadorHumano extends Jugador {
     private final static int INTENTOS_BASE=3;
 
     private UPMUsers rol;
-    private String email;
     private int intentos;
 
     public JugadorHumano(String nombre, String email) {
-        super(nombre);
-        this.email=email;
+        super(nombre,email);
         this.rol= ObtencionDeRol.get_UPM_AccountRol(email);
         intentos=INTENTOS_BASE;
     }
@@ -47,6 +45,7 @@ public class JugadorHumano extends Jugador {
         }
         return top10;
     }
+
 
     public IPuntuacion getNewPuntuacion(long id){  //prueba
         Puntuacion a = new Puntuacion(id,0);
