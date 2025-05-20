@@ -2,6 +2,7 @@ package view;
 
 import CITIM21_09.view.vistaComandos.Command;
 
+import javax.swing.*;
 import java.util.List;
 
 public class MenuVista {
@@ -16,6 +17,10 @@ public class MenuVista {
             System.out.println(i+"-"+command.getName());
             i++;
         }
+    }
+
+    public void mostrarMensaje(String mensaje) {
+        JOptionPane.showMessageDialog(null, mensaje);
     }
 
 

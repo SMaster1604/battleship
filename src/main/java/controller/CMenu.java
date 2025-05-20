@@ -4,41 +4,40 @@ import CITIM21_09.view.vistaComandos.Command;
 import CITIM21_09.view.MenuVista;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 
 import java.util.Scanner;
 
-public class CMenu {
+public class CMenu implements MenuEventos {
 
     private List<Command> options;
     private MenuVista vista;
     private Scanner scanner;
-
+    private boolean exit;
 
     public CMenu() {
         options=new ArrayList<>();
         scanner=new Scanner(System.in);
         vista=new MenuVista();
+        exit=false;
     }
 
     public void run(){
-        int Opcion;
+        int opcion;
         vista.printMenu();
+        boolean ok;
         do {
             System.out.print("Seleccione una opción: \n");
             vista.printOpcion(this.options);
-            Opcion=scanner.nextInt();
+            opcion=scanner.nextInt();
+            ok= 0<=opcion && opcion< this.options.size();
 
-            if (Opcion<=0){return;}
-
-            if (options.get(Opcion-1)!=null) {
-                options.get(Opcion-1).execute();   //Opcion-1 [0][1][2]
-            } else if (Opcion > this.options.size() ) {
-                System.out.println("Opción no válida.");
+            if (!ok){
+                vista.mostrarMensaje("Numero introducido erroneo");
             }
+            this.options.get(opcion-1).execute();
 
-        } while (Opcion != -1);
+        } while (!exit);
 
         System.out.println("Saliendo...");
     }
@@ -47,6 +46,11 @@ public class CMenu {
         this.options.add(command);
     }
 
+
+    @Override
+    public void exitRequest() {
+        this.exit=true;
+    }
 
 
 }
