@@ -1,4 +1,4 @@
-package model;
+package CITIM21_09.model;
 
 import es.upm.etsisi.fis.model.IPuntuacion;
 

@@ -1,4 +1,4 @@
-package model;
+package CITIM21_09.model;
 
 import es.upm.etsisi.fis.model.IMovimiento;
 import es.upm.etsisi.fis.model.IPuntuacion;
@@ -11,12 +11,11 @@ import java.util.ArrayList;
 public class JugadorHumano extends Jugador {
     private final static int INTENTOS_BASE=3;
 
-    private UPMUsers rol;
+
     private int intentos;
 
-    public JugadorHumano(String nombre, String email) {
-        super(nombre,email);
-        this.rol= ObtencionDeRol.get_UPM_AccountRol(email);
+    public JugadorHumano(String nombre, String email,String contra) {
+        super(nombre,contra,email);
         intentos=INTENTOS_BASE;
     }
 
@@ -28,19 +27,14 @@ public class JugadorHumano extends Jugador {
         intentos=i;
     }
 
-    public void setIntentos(){
-        intentos=INTENTOS_BASE;
-    }
 
     public ArrayList<IPuntuacion> getTop10Puntuacion(){
         ArrayList<IPuntuacion> puntos=new ArrayList<>(super.getPuntuaciones());
         ArrayList<IPuntuacion> top10 = new ArrayList<>();
-
         puntos.sort((p1, p2) -> Long.compare(p2.getPuntos(), p1.getPuntos())); //ordenar de mayor menor
-
         for (int i = 0; i < 10; i++) {
             if(puntos.get(i)!=null){
-                top10.add((Puntuacion) puntos.get(i));
+                top10.add(puntos.get(i));
             }
         }
         return top10;

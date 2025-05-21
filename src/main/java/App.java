@@ -1,22 +1,18 @@
-import controller.MenuEventos;
-import controller.CMenu;
-import controller.SesionControlador;
-import model.Jugador;
-import model.JugadorHumano;
-import CITIM21_09.view.JugadorVista;
-import view.vistaComandos.ComandosPublicos.ExitVista;
-import view.vistaComandos.ComandosPublicos.LoginVista;
-import view.vistaComandos.ComandosPublicos.RegisterVista;
-import es.upm.etsisi.fis.controller.ControladorPartida;
-import es.upm.etsisi.fis.model.IJugador;
-import es.upm.etsisi.fis.model.Maquina;
-import es.upm.etsisi.fis.model.TDificultad;
-import es.upm.etsisi.fis.model.algoritmo.Algoritmo;
-import es.upm.etsisi.fis.model.algoritmo.NormalAlgoritmo;
-import servidor.Autenticacion;
+package CITIM21_09;
 
+import CITIM21_09.controller.CJugador;
+import CITIM21_09.model.Jugador;
+import CITIM21_09.model.JugadorHumano;
+import CITIM21_09.model.Menu;
+import CITIM21_09.view.vistaComandos.ComandosPublicos.ExitVista;
+import CITIM21_09.view.vistaComandos.ComandosPublicos.LoginVista;
+import CITIM21_09.view.vistaComandos.ComandosPublicos.RegisterVista;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Scanner;
+import java.util.List;
 
 /**
  * Hello world!
@@ -48,13 +44,20 @@ public class App
         controladorPartida.crearPartida(jugador,jugador.getNewPuntuacion(12),jugador.getNewMovimientos(12));
         */
 
+/*
+        Menu menu =new Menu();
+        menu.addOptions(new ExitVista(menu));
+        menu.addOptions(new LoginVista(menu));
+        menu.addOptions(new RegisterVista(menu));
+        menu.run();
 
-        CMenu cMenu=new CMenu();
-        cMenu.addOptions(new ExitVista((MenuEventos) cMenu));
-        cMenu.addOptions(new LoginVista());
-        cMenu.addOptions(new RegisterVista());
-        cMenu.run();
+*/
 
+        CJugador cJugador=new CJugador();
+        //JugadorHumano a=new JugadorHumano("Juan","juan@alumnos.upm.es","1235123");
+        //cJugador.crearJugador(a);
+        //cJugador.guardarJugadoresEnArchivo();
+        cJugador.get();
 
     }
 }
