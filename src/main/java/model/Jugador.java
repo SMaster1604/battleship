@@ -4,38 +4,50 @@ import es.upm.etsisi.fis.model.IJugador;
 import es.upm.etsisi.fis.model.IMovimiento;
 import es.upm.etsisi.fis.model.IPuntuacion;
 import es.upm.etsisi.fis.model.TBarcoAccionComplementaria;
+import utilidades.Cifrado;
 
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
 public abstract class Jugador implements IJugador {    //puede darse baja
 
+    private String id;
     private String nombre;
-    private String contra;
-    private String email;
     private List<IMovimiento> movimientos;
     private List<IPuntuacion> puntuaciones;
 
-    //private static List<String> listaNegra;
 
 
-
-    public Jugador(String nombre,String contra,String email){
+    public Jugador(String nombre,String credencial){
+        this.id=credencial;
         this.nombre=nombre;
-        this.email=email;
-        this.contra=contra;
         movimientos=new ArrayList<>();
         puntuaciones=new ArrayList<>();
 
     }
 
-    public void setPuntuaciones(List<IPuntuacion> puntuaciones1){  //puntuacion.txt cargar
-        //this.puntuaciones=puntuaciones1;
+    public abstract void abstractverPuntos();
+
+    public void setPuntuaciones(long puntos){
+        this.puntuaciones.add(new Puntuacion(1,puntos));
+    }
+
+    public IPuntuacion getNewPuntuacion(long id){  //prueba
+        Puntuacion a = new Puntuacion(id,0);
+        this.puntuaciones.add(a);
+        return a;
+    }
+
+    public IMovimiento getNewMovimientos(long id){   //prueba
+        Movimientos b= new Movimientos(id,1,2,2);
+        this.movimientos.add(b);
+        return b;
+    }
+
+    public String getId(){
+        return this.id;
     }
 
     @Override
@@ -79,13 +91,6 @@ public abstract class Jugador implements IJugador {    //puede darse baja
         return this.puntuaciones;
     }
 
-    public String getContra(){
-        return this.contra;
-    }
-
-    public String getEmail(){
-        return this.email;
-    }
 
 
 

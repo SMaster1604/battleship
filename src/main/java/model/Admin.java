@@ -10,11 +10,16 @@ import java.util.Map;
 
 public class Admin extends Jugador {    //no puede darse baja
 
-    private String nombre;
+
     private Map<Jugador,Puntuacion> puntuacionMap;
 
-    public Admin(String nombre,String email,String contra){
-        super(nombre,contra,email);
+    public Admin(String nombre,String id){
+        super(nombre,id);
+    }
+
+    @Override
+    public void abstractverPuntos() { //ver puntos all
+
     }
 
     public void getAllPuntuaciones() {

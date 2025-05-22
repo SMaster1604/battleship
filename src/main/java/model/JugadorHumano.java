@@ -6,6 +6,9 @@ import servidor.ObtencionDeRol;
 import servidor.UPMUsers;
 
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.stream.Collectors;
 
 
 public class JugadorHumano extends Jugador {
@@ -14,9 +17,21 @@ public class JugadorHumano extends Jugador {
 
     private int intentos;
 
-    public JugadorHumano(String nombre, String email,String contra) {
-        super(nombre,contra,email);
+    public JugadorHumano(String nombre, String id) {
+        super(nombre,id);
         intentos=INTENTOS_BASE;
+    }
+
+    @Override
+    public void abstractverPuntos() {
+        if (!super.getPuntuaciones().isEmpty()){
+            List<IPuntuacion> top10=getTop10Puntuacion();
+            for ( IPuntuacion puntuacion : top10){
+                System.out.println(puntuacion.toString());
+            }
+        }else {
+            System.out.println("No tienes Puntuaciones. Juega una Partida!!!");
+        }
     }
 
     public int getIntentos(){  //act intentos
@@ -28,29 +43,15 @@ public class JugadorHumano extends Jugador {
     }
 
 
-    public ArrayList<IPuntuacion> getTop10Puntuacion(){
-        ArrayList<IPuntuacion> puntos=new ArrayList<>(super.getPuntuaciones());
-        ArrayList<IPuntuacion> top10 = new ArrayList<>();
-        puntos.sort((p1, p2) -> Long.compare(p2.getPuntos(), p1.getPuntos())); //ordenar de mayor menor
-        for (int i = 0; i < 10; i++) {
-            if(puntos.get(i)!=null){
-                top10.add(puntos.get(i));
-            }
-        }
-        return top10;
+    private List<IPuntuacion> getTop10Puntuacion(){
+        List<IPuntuacion> lista= super.getPuntuaciones().stream()
+                .sorted(Comparator.comparingLong(IPuntuacion::getPuntos).reversed()) // orden descendente
+                .limit(10)
+                .collect(Collectors.toList());
+            return lista;
     }
 
 
-    public IPuntuacion getNewPuntuacion(long id){  //prueba
-        Puntuacion a = new Puntuacion(id,0);
-        super.getPuntuaciones().add(a);
-        return a;
-    }
-
-    public IMovimiento getNewMovimientos(long id){   //prueba
-        Movimientos b= new Movimientos(id,1,2,2);
-        return b;
-    }
 
 
 

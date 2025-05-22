@@ -35,7 +35,7 @@ public class Menu {
             ok= 0<=opcion && opcion<=this.options.size();
 
             if (!ok){
-                vista.mostrarMensaje("Numero introducido erroneo");
+                System.out.println("Numero introducido erroneo");
             }
             this.options.get(opcion-1).execute();
 
@@ -60,15 +60,13 @@ public class Menu {
         originalOptions = new ArrayList<>(options);
         options.clear();
     }
+    //public void removeAll(){options.clear();}
 
 
     public void exitRequest() {
         this.exit=true;
     }
 
-    public void registerRequest(Command command) {
-        addOptions(command);
-    }
 
 
 

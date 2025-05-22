@@ -1,16 +1,16 @@
-package view.vistaComandos.ComandosPublicos;
+package CITIM21_09.view.vistaComandos.ComandosPublicos;
 
-import controller.MenuEventos;
-import view.vistaComandos.Command;
+import CITIM21_09.controller.SesionControlador;
+import CITIM21_09.model.Menu;
+import CITIM21_09.view.vistaComandos.Command;
 
 public class ExitVista implements Command {
 
     private String name;
-    private MenuEventos eventos;
 
-    public ExitVista(MenuEventos eventos) {
+
+    public ExitVista() {
         name = "Exit";
-        this.eventos=eventos;
     }
 
     @Override
@@ -21,7 +21,7 @@ public class ExitVista implements Command {
     @Override
     public void execute() {
         System.out.println("exit");
-        eventos.exitRequest();
+        SesionControlador.getInstance().exit();
     }
 
 }
