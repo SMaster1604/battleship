@@ -5,4 +5,6 @@ Este proyecto está hecho por: Junjie Yin, Sergio Sanz Nieto, Wenkai Lu, Xinrui 
 
 **CONFIGURAR Working directory del IDE antes de ejecutar**
 
-Ejemplo en disco C: C:\"la ruta donde lo hayas clonado"\battleship_citim21_09\Construcción\battleship_citim21_09-Battle_Line_1
+Ejemplo windows para el disco C: 
+
+> C:\"la ruta donde lo hayas clonado"\battleship_citim21_09\Construcción\battleship_citim21_09-Battle_Line_1
