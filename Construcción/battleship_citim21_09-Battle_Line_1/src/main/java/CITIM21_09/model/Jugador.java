@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.stream.Collectors;
 
-public abstract class Jugador implements IJugador {    //puede darse baja
+public abstract class Jugador implements IJugador {
 
     private final String id;
     private final String nombre;
