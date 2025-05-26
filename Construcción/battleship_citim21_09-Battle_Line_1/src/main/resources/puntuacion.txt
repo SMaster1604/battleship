@@ -1,3 +1,0 @@
-#Datos de puntuaciones
-# nombre puntuaciones...................... 20 510 23 15 521 251 formato
-#
